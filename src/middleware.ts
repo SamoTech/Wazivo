@@ -111,7 +111,7 @@ export function middleware(request: NextRequest) {
 
   // Apply rate limiting to API routes
   if (pathname.startsWith('/api/')) {
-    const ip = request.ip || request.headers.get('x-forwarded-for') || 'unknown';
+    const ip = request.headers.get('x-forwarded-for') || 'unknown';
     const { allowed, retryAfter } = checkRateLimit(pathname, ip);
 
     if (!allowed) {

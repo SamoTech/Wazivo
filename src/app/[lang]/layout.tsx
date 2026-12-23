@@ -3,18 +3,19 @@ import { notFound } from 'next/navigation';
 
 import { getDictionary, isRTL, isSupportedLocale, type Locale } from '../../lib/i18n';
 
-export default function LocaleLayout({
+export default async function LocaleLayout({
   children,
   params,
 }: {
   children: React.ReactNode;
-  params: { lang: string };
+  params: Promise<{ lang: string }>;
 }) {
-  if (!isSupportedLocale(params.lang)) {
+  const { lang: locale } = await params;
+  if (!isSupportedLocale(locale)) {
     notFound();
   }
 
-  const lang = params.lang as Locale;
+  const lang = locale as Locale;
   const dict = getDictionary(lang);
   const rtl = isRTL(lang);
 
