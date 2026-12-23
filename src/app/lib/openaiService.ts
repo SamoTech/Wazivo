@@ -242,11 +242,11 @@ export async function analyzeResume(cvText: string): Promise<AnalysisReport> {
     if (error instanceof AIAnalysisError) throw error;
 
     if (error instanceof z.ZodError) {
-      logger.error('AI response validation failed', { errors: error.errors });
+      logger.error('AI response validation failed', { errors: error.issues });
       throw new AIAnalysisError(
         ErrorCodes.INVALID_AI_RESPONSE,
         'AI response format validation failed',
-        { zodErrors: error.errors }
+        { zodErrors: error.issues }
       );
     }
 
