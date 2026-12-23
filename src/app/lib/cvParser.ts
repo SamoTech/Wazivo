@@ -212,7 +212,8 @@ async function tryDirectFileFetch(url: string): Promise<string | null> {
       validateStatus: (status) => status === 200,
     });
 
-    const ct: string = response.headers['content-type'] || '';
+    const header = response.headers['content-type'];
+    const ct = typeof header === 'string' ? header : '';
     let mimeType: string | null = null;
 
     if (ct.includes('pdf') || /\.pdf(\?.*)?$/i.test(url)) {
