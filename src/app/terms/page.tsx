@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -144,9 +145,9 @@ export default function TermsOfService() {
             <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">8. Data and Privacy</h2>
             <p className="text-gray-700 leading-relaxed">
               Your use of the Service is also governed by our{' '}
-              <a href="/privacy" className="text-blue-600 hover:underline">
+              <Link href="/privacy" className="text-blue-600 hover:underline">
                 Privacy Policy
-              </a>
+              </Link>
               . Key points:
             </p>
             <ul className="list-disc list-inside text-gray-700 space-y-2 ml-4">
@@ -226,9 +227,9 @@ export default function TermsOfService() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-gray-200">
-          <a href="/" className="text-blue-600 hover:text-blue-700 font-medium">
+          <Link href="/" className="text-blue-600 hover:text-blue-700 font-medium">
             ← Back to Home
-          </a>
+          </Link>
         </div>
       </div>
     </div>

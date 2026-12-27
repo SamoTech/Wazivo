@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 
 interface AffiliateClick {
@@ -10,22 +10,43 @@ interface AffiliateClick {
   timestamp: string;
 }
 
-export default function AdminDashboard() {
-  const [clicks, setClicks] = useState<AffiliateClick[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+const affiliateClicksKey = 'wazivo_affiliate_clicks';
 
-  useEffect(() => {
+function subscribeToClicks(onChange: () => void) {
+  function handleStorage(event: StorageEvent) {
+    if (event.key === affiliateClicksKey || event.key === null) onChange();
+  }
+
+  window.addEventListener('storage', handleStorage);
+  return () => window.removeEventListener('storage', handleStorage);
+}
+
+function getStoredClicks() {
+  try {
+    return window.localStorage.getItem(affiliateClicksKey);
+  } catch (error) {
+    console.error('Failed to load clicks:', error);
+    return null;
+  }
+}
+
+function getInitialClicks() {
+  return undefined;
+}
+
+export default function AdminDashboard() {
+  const storedClicks = useSyncExternalStore(subscribeToClicks, getStoredClicks, getInitialClicks);
+  const isLoading = storedClicks === undefined;
+  let clicks: AffiliateClick[] = [];
+
+  if (storedClicks) {
     try {
-      const stored = localStorage.getItem('wazivo_affiliate_clicks');
-      if (stored) {
-        setClicks(JSON.parse(stored));
-      }
+      const parsed: unknown = JSON.parse(storedClicks);
+      if (Array.isArray(parsed)) clicks = parsed;
     } catch (error) {
-      console.error('Failed to load clicks:', error);
-    } finally {
-      setIsLoading(false);
+      console.error('Failed to parse clicks:', error);
     }
-  }, []);
+  }
 
   const totalClicks = clicks.length;
   const baytClicks = clicks.filter((c) => c.platform === 'Bayt.com').length;

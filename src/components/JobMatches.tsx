@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useMemo } from 'react';
 
 import {
@@ -39,7 +40,7 @@ export default function JobMatches({ locale, roles, links, skills, careerLevel }
     const newTab = window.open(url, '_blank', 'noopener,noreferrer');
     if (!newTab) {
       // Fallback if popup blocked
-      window.location.href = url;
+      window.location.assign(url);
     }
   }
 
@@ -159,9 +160,9 @@ export default function JobMatches({ locale, roles, links, skills, careerLevel }
           💡 <strong>How Wazivo stays free:</strong> We earn a small commission when you apply
           through our job links (at no extra cost to you). This helps us keep all features 100%
           free.{' '}
-          <a href="/affiliate-disclosure" className="font-medium underline hover:text-blue-700">
+          <Link href="/affiliate-disclosure" className="font-medium underline hover:text-blue-700">
             Learn more
-          </a>
+          </Link>
         </p>
       </div>
     </section>

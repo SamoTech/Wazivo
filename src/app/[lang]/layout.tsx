@@ -1,20 +1,20 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { getDictionary, isRTL, isSupportedLocale, type Locale } from '../../lib/i18n';
+import { getDictionary, isRTL, isSupportedLocale } from '../../lib/i18n';
 
-export default function LocaleLayout({
+export default async function LocaleLayout({
   children,
   params,
 }: {
   children: React.ReactNode;
-  params: { lang: string };
+  params: Promise<{ lang: string }>;
 }) {
-  if (!isSupportedLocale(params.lang)) {
+  const { lang } = await params;
+  if (!isSupportedLocale(lang)) {
     notFound();
   }
 
-  const lang = params.lang as Locale;
   const dict = getDictionary(lang);
   const rtl = isRTL(lang);
 

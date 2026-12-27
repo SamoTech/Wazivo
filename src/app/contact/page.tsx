@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Metadata } from 'next';
 import { Mail, Github, Globe, Shield, FileText } from 'lucide-react';
 
@@ -211,12 +212,12 @@ export default function ContactPage() {
         </div>
 
         <div className="mt-12 text-center">
-          <a
+          <Link
             href="/"
             className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition"
           >
             ← Back to Home
-          </a>
+          </Link>
         </div>
       </div>
     </div>
