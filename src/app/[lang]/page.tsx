@@ -2,14 +2,14 @@ import { notFound } from 'next/navigation';
 
 import LanguageSwitcher from '../../components/LanguageSwitcher';
 import ResumeUpload from '../../components/ResumeUpload';
-import { getDictionary, isRTL, isSupportedLocale, type Locale } from '../../lib/i18n';
+import { getDictionary, isRTL, isSupportedLocale } from '../../lib/i18n';
 
-export default function LocalizedHomePage({ params }: { params: { lang: string } }) {
-  if (!isSupportedLocale(params.lang)) {
+export default async function LocalizedHomePage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isSupportedLocale(lang)) {
     notFound();
   }
 
-  const lang = params.lang as Locale;
   const dict = getDictionary(lang);
   const rtl = isRTL(lang);
   const textAlign = rtl ? 'text-right' : 'text-left';

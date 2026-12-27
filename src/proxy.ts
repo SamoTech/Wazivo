@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
+import { getRequesterId } from './lib/runtime';
+
 /**
  * Rate limiting store with automatic cleanup
  * Note: In production, use Redis or Upstash for distributed rate limiting
@@ -103,7 +105,7 @@ function addSecurityHeaders(response: NextResponse): void {
   response.headers.set('Content-Security-Policy', csp);
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Periodic cleanup of expired entries
@@ -111,7 +113,7 @@ export function middleware(request: NextRequest) {
 
   // Apply rate limiting to API routes
   if (pathname.startsWith('/api/')) {
-    const ip = request.ip || request.headers.get('x-forwarded-for') || 'unknown';
+    const ip = getRequesterId(request);
     const { allowed, retryAfter } = checkRateLimit(pathname, ip);
 
     if (!allowed) {
