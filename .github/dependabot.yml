@@ -10,4 +10,7 @@ updates:
       npm-security-minor-patch:
         applies-to: "security-updates"
         patterns: ["*"]
+        exclude-patterns:
+          - "next"
+          - "eslint-config-next"
         update-types: ["minor", "patch"]
